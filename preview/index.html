@@ -13,8 +13,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script src="script.js?v=2" defer></script>
 </head>
 <body>
   <a class="skip" href="#inicio">Ir para o conteúdo</a>
@@ -40,13 +40,43 @@
           <button type="button" data-project="brasileirao" aria-pressed="false" aria-controls="show-brasileirao">Brasileirão</button>
         </div>
         <div class="stage">
-          <div class="layer layer-left" aria-hidden="true">
-            <img src="../assets/healthlab-cover.webp" alt="" width="1438" height="820">
-          </div>
-          <div class="layer layer-right" aria-hidden="true">
-            <div class="sheet-heading">Brasileirão Tracker</div>
-            <div class="sheet-metrics"><span>Título</span><span>G6</span><span>Z4</span></div>
-            <div class="sheet-line"></div><div class="sheet-line"></div><div class="sheet-line"></div>
+          <div class="dashboard-wall" aria-hidden="true">
+            <div class="wall-panel wall-overview">
+              <img src="../assets/healthlab-dashboard.webp" width="1438" height="820" alt="" decoding="async">
+            </div>
+            <div class="wall-panel wall-cover">
+              <img src="../assets/healthlab-cover.webp" width="1438" height="820" alt="" decoding="async">
+            </div>
+            <div class="wall-panel wall-football">
+              <p class="wall-kicker">Brasileirão Tracker</p>
+              <strong>Pontos projetados</strong>
+              <div class="wall-bars">
+                <span>Flamengo</span><meter min="0" max="114" value="84.6"></meter><b>84,6</b>
+                <span>Palmeiras</span><meter min="0" max="114" value="76.3"></meter><b>76,3</b>
+                <span>Cruzeiro</span><meter min="0" max="114" value="70.9"></meter><b>70,9</b>
+                <span>Fluminense</span><meter min="0" max="114" value="64.2"></meter><b>64,2</b>
+              </div>
+            </div>
+            <div class="wall-panel wall-metrics">
+              <p class="wall-kicker">HealthLab Analytics</p>
+              <strong>Desempenho do laboratório</strong>
+              <dl>
+                <div><dt>Faturamento</dt><dd>R$ 41,3 mi</dd></div>
+                <div><dt>Atendimentos</dt><dd>213 mil</dd></div>
+                <div><dt>Pacientes</dt><dd>35 mil</dd></div>
+              </dl>
+            </div>
+            <div class="wall-panel wall-analysis">
+              <img src="../assets/healthlab-dashboard.webp" width="1438" height="820" alt="" decoding="async">
+            </div>
+            <div class="wall-panel wall-projections">
+              <p class="wall-kicker">Brasileirão Tracker</p>
+              <strong>Projeções da Série A</strong>
+              <dl>
+                <div><dt>Equipes</dt><dd>20</dd></div>
+                <div><dt>Simulações</dt><dd>10 mil</dd></div>
+              </dl>
+            </div>
           </div>
 
           <div class="feature" id="show-healthlab">

@@ -19,6 +19,8 @@ const motion = matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduc
 function resetTilt() {
   stage.style.removeProperty("--tilt-x");
   stage.style.removeProperty("--tilt-y");
+  stage.style.removeProperty("--wall-x");
+  stage.style.removeProperty("--wall-y");
 }
 stage.addEventListener("pointermove", (event) => {
   if (!motion.matches || event.pointerType !== "mouse") return;
@@ -27,6 +29,8 @@ stage.addEventListener("pointermove", (event) => {
   const y = (event.clientY - bounds.top) / bounds.height - 0.5;
   stage.style.setProperty("--tilt-x", `${(-y * 5).toFixed(2)}deg`);
   stage.style.setProperty("--tilt-y", `${(x * 7).toFixed(2)}deg`);
+  stage.style.setProperty("--wall-x", `${(-x * 30).toFixed(1)}px`);
+  stage.style.setProperty("--wall-y", `${(-y * 18).toFixed(1)}px`);
 });
 stage.addEventListener("pointerleave", resetTilt);
 motion.addEventListener("change", resetTilt);
