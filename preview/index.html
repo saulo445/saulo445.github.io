@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saulo Patrick | Prévia do portfólio</title>
+  <meta name="description" content="Portfólio de Saulo Patrick. Explore o HealthLab Analytics em Power BI e o Brasileirão Tracker, projeto de engenharia de dados em Python.">
+  <meta name="author" content="Saulo Patrick">
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#f1f8ff">
+  <link rel="canonical" href="https://saulo445.github.io/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8' fill='%230E1726'/%3E%3Cpath d='M9 25V17M15 25V11M21 25v-9M27 25V8' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#inicio">Ir para o conteúdo</a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true">SP</span> Saulo Patrick</a>
+      <nav aria-label="Navegação principal">
+        <a href="#projetos">Projetos</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inicio">
+      <section class="hero" aria-labelledby="titulo">
+      <div class="hero-inner wrap">
+        <p class="hero-role">Saulo Patrick · Portfólio de dados</p>
+        <h1 id="titulo">Projetos de dados<br><em>da coleta ao painel</em></h1>
+        <p class="lead">Explore um painel de gestão em Power BI e um projeto em Python que acompanha as projeções da Série A.</p>
+        <div class="hero-switch" role="group" aria-label="Projeto na prévia" hidden>
+          <button type="button" data-project="healthlab" aria-pressed="true" aria-controls="show-healthlab">HealthLab</button>
+          <button type="button" data-project="brasileirao" aria-pressed="false" aria-controls="show-brasileirao">Brasileirão</button>
+        </div>
+        <div class="stage">
+          <div class="layer layer-left" aria-hidden="true">
+            <img src="../assets/healthlab-cover.webp" alt="" width="1438" height="820">
+          </div>
+          <div class="layer layer-right" aria-hidden="true">
+            <div class="sheet-heading">Brasileirão Tracker</div>
+            <div class="sheet-metrics"><span>Título</span><span>G6</span><span>Z4</span></div>
+            <div class="sheet-line"></div><div class="sheet-line"></div><div class="sheet-line"></div>
+          </div>
+
+          <div class="feature" id="show-healthlab">
+            <div class="feature-bar"><span>HealthLab Analytics</span><a href="#healthlab">Ver projeto</a></div>
+            <img class="feature-image" src="../assets/healthlab-dashboard.webp" alt="Painel HealthLab com faturamento, metas, atendimentos e rankings" width="1438" height="820" fetchpriority="high">
+          </div>
+
+          <div class="feature" id="show-brasileirao" hidden>
+            <div class="feature-bar"><span>Brasileirão Tracker</span><a href="#brasileirao">Ver projeto</a></div>
+            <div class="rank">
+              <h2>Projeção de pontos</h2>
+              <p>Quatro equipes · Coleta de 29/11/2026</p>
+            <div class="rank-row"><span>Flamengo</span><meter min="0" max="114" value="84.6" aria-label="Pontos projetados para Flamengo"></meter><strong>84,6</strong></div>
+            <div class="rank-row"><span>Palmeiras</span><meter min="0" max="114" value="76.3" aria-label="Pontos projetados para Palmeiras"></meter><strong>76,3</strong></div>
+            <div class="rank-row"><span>Cruzeiro</span><meter min="0" max="114" value="70.9" aria-label="Pontos projetados para Cruzeiro"></meter><strong>70,9</strong></div>
+            <div class="rank-row"><span>Fluminense</span><meter min="0" max="114" value="64.2" aria-label="Pontos projetados para Fluminense"></meter><strong>64,2</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap projects" id="projetos" aria-labelledby="projetos-titulo">
+      <h2 id="projetos-titulo">Projetos</h2>
+      <article class="project health" id="healthlab" aria-labelledby="healthlab-titulo">
+        <div class="project-copy">
+          <p class="label">Business Intelligence</p>
+          <h3 id="healthlab-titulo">HealthLab Analytics</h3>
+          <p>Painel em Power BI para acompanhar o desempenho de um laboratório clínico. Compare o faturamento com metas proporcionais ao período e explore atendimentos, convênios e procedimentos.</p>
+          <dl class="metrics">
+            <div><dt>Linhas processadas</dt><dd>2,59 mi</dd></div>
+            <div><dt>Medidas DAX</dt><dd>35+</dd></div>
+            <div><dt>Visuais próprios</dt><dd>6</dd></div>
+          </dl>
+          <p class="note">Estudo de caso com base fictícia e dados simulados de julho de 2021 a junho de 2025.</p>
+          <div class="actions">
+            <a class="button primary" href="https://app.powerbi.com/view?r=eyJrIjoiNjJlZDY5YzAtZWU4NS00YmFkLTk4NWEtOTIwMzZjNDAwZTQzIiwidCI6IjJmYTVlM2I2LTJmMWUtNDA4Yy04ZmNlLWI2YjY1MDkzNTk2MSJ9" target="_blank" rel="noopener">Abrir no Power BI</a>
+          </div>
+        </div>
+        <div class="preview">
+          <div class="preview-bar">
+            <span>Prévia do HealthLab</span>
+            <div class="preview-controls" role="group" aria-label="Visualização do HealthLab" hidden>
+              <button type="button" data-view="dashboard" aria-pressed="true">Painel</button>
+              <button type="button" data-view="cover" aria-pressed="false">Capa</button>
+              <button type="button" data-view="live" aria-pressed="false">Interagir</button>
+            </div>
+          </div>
+          <div class="preview-frame" data-powerbi="https://app.powerbi.com/view?r=eyJrIjoiNjJlZDY5YzAtZWU4NS00YmFkLTk4NWEtOTIwMzZjNDAwZTQzIiwidCI6IjJmYTVlM2I2LTJmMWUtNDA4Yy04ZmNlLWI2YjY1MDkzNTk2MSJ9">
+            <img id="healthlab-preview" src="../assets/healthlab-dashboard.webp" alt="Painel HealthLab com indicadores de faturamento, metas, atendimentos e rankings" width="1438" height="820" loading="lazy" decoding="async">
+          </div>
+        </div>
+      </article>
+
+      <article class="project tracker" id="brasileirao" aria-labelledby="brasileirao-titulo">
+        <div class="project-copy">
+          <p class="label">Engenharia e análise de dados</p>
+          <h3 id="brasileirao-titulo">Brasileirão Tracker</h3>
+          <p>Pipeline em Python que coleta resultados da Série A e estima as chances de título, G6 e rebaixamento. No painel, dá para escolher um time e acompanhar como as projeções evoluem a cada coleta.</p>
+          <p class="note">As probabilidades são estimativas de um modelo baseado em gols marcados e sofridos em casa e fora.</p>
+          <div class="actions">
+            <a class="button primary" href="https://saulo445.github.io/brasileirao-tracker/dashboard/" target="_blank" rel="noopener">Abrir painel</a>
+            <a class="button secondary" href="https://github.com/saulo445/brasileirao-tracker" target="_blank" rel="noopener">Ver código</a>
+          </div>
+        </div>
+        <div class="pipeline" id="processo">
+          <h4>Da API ao painel</h4>
+          <ol>
+            <li><strong>Coleta diária</strong><span>Classificação e jogos via football-data.org</span></li>
+            <li><strong>10.000 simulações</strong><span>Poisson e Monte Carlo, em Python</span></li>
+            <li><strong>Histórico de projeções</strong><span>Atualização automatizada com GitHub Actions</span></li>
+          </ol>
+        </div>
+      </article>
+    </section>
+
+    <section class="wrap about" id="sobre" aria-labelledby="sobre-titulo">
+      <div>
+        <h2 id="sobre-titulo">Sobre mim</h2>
+        <p>Atuo como analista de dados júnior na Solutions BI. Minha formação passa pela Uni Einstein, em Limeira, e pelos estudos de Power BI e dados na Xperiun e na Alura.</p>
+      </div>
+      <div id="ferramentas">
+        <h3>Ferramentas</h3>
+        <ul class="tags"><li>Power BI</li><li>DAX</li><li>Power Query</li><li>SQL</li><li>Python</li><li>GitHub Actions</li></ul>
+      </div>
+    </section>
+
+    <footer id="contato">
+      <div class="wrap footer-inner">
+        <div><h2>Contato</h2><p>Saulo Patrick · Limeira, SP</p></div>
+        <div class="actions">
+          <a class="button primary" href="https://www.linkedin.com/in/saulo-patrick-a249472b7" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="button secondary" href="https://github.com/saulo445" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
