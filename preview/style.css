@@ -35,6 +35,7 @@ img { display: block; max-width: 100%; height: auto; }
 .top nav a:hover { color: #a8d7f6; text-decoration: underline; }
 
 .intro {
+  isolation: isolate;
   color: #eceff1;
   background: #111519;
   overflow: hidden;
@@ -42,7 +43,6 @@ img { display: block; max-width: 100%; height: auto; }
 }
 .intro-layout {
   position: relative;
-  isolation: isolate;
   display: grid;
   grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
   align-items: center;
@@ -80,7 +80,11 @@ img { display: block; max-width: 100%; height: auto; }
   justify-self: end;
   width: min(61vw, 820px);
   margin-right: clamp(-64px, -4vw, -12px);
-  mask-image: radial-gradient(ellipse 74% 72% at 51% 50%, #000 50%, transparent 98%);
+  mix-blend-mode: lighten;
+  mask-image:
+    linear-gradient(to right, transparent, #000 24%, #000 86%, transparent),
+    linear-gradient(to bottom, transparent, #000 13%, #000 85%, transparent);
+  mask-composite: intersect;
 }
 .intro-art img { width: 100%; height: auto; }
 
