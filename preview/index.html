@@ -7,13 +7,13 @@
   <meta name="description" content="Portfólio de Saulo Patrick. Explore o HealthLab Analytics em Power BI e o Brasileirão Tracker, projeto de engenharia de dados em Python.">
   <meta name="author" content="Saulo Patrick">
   <meta name="robots" content="noindex, follow">
-  <meta name="theme-color" content="#f1f8ff">
+  <meta name="theme-color" content="#111519">
   <link rel="canonical" href="https://saulo445.github.io/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8' fill='%230E1726'/%3E%3Cpath d='M9 25V17M15 25V11M21 25v-9M27 25V8' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=3">
   <script src="script.js?v=2" defer></script>
 </head>
 <body>
@@ -30,11 +30,22 @@
   </header>
 
   <main id="inicio">
-      <section class="hero" aria-labelledby="titulo">
+    <section class="intro" aria-labelledby="titulo">
+      <div class="wrap intro-layout">
+        <div class="intro-copy">
+          <p class="intro-label">Portfólio de Saulo Patrick</p>
+          <h1 id="titulo"><span>Análise de</span><span>Dados</span></h1>
+          <p class="intro-summary">Power BI, Python e engenharia de dados.</p>
+          <a class="intro-link" href="#projetos">Ver projetos</a>
+        </div>
+        <figure class="intro-art" aria-hidden="true">
+          <img src="../assets/dashboard-vidro.webp" alt="" width="1280" height="960" fetchpriority="high">
+        </figure>
+      </div>
+    </section>
+
+    <section class="hero" aria-label="Prévia dos projetos">
       <div class="hero-inner wrap">
-        <p class="hero-role">Saulo Patrick · Portfólio de dados</p>
-        <h1 id="titulo">Projetos de dados<br><em>da coleta ao painel</em></h1>
-        <p class="lead">Explore um painel de gestão em Power BI e um projeto em Python que acompanha as projeções da Série A.</p>
         <div class="hero-switch" role="group" aria-label="Projeto na prévia" hidden>
           <button type="button" data-project="healthlab" aria-pressed="true" aria-controls="show-healthlab">HealthLab</button>
           <button type="button" data-project="brasileirao" aria-pressed="false" aria-controls="show-brasileirao">Brasileirão</button>
@@ -81,7 +92,7 @@
 
           <div class="feature" id="show-healthlab">
             <div class="feature-bar"><span>HealthLab Analytics</span><a href="#healthlab">Ver projeto</a></div>
-            <img class="feature-image" src="../assets/healthlab-dashboard.webp" alt="Painel HealthLab com faturamento, metas, atendimentos e rankings" width="1438" height="820" fetchpriority="high">
+            <img class="feature-image" src="../assets/healthlab-dashboard.webp" alt="Painel HealthLab com faturamento, metas, atendimentos e rankings" width="1438" height="820" decoding="async">
           </div>
 
           <div class="feature" id="show-brasileirao" hidden>
