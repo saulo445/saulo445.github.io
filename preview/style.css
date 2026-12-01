@@ -27,7 +27,7 @@ img { display: block; max-width: 100%; height: auto; }
 .skip { position: fixed; z-index: 10; top: 10px; left: 10px; padding: 10px; background: white; transform: translateY(-150%); }
 .skip:focus { transform: none; }
 
-.top { position: sticky; top: 0; z-index: 4; background: #fffffffa; border-bottom: 1px solid var(--line); }
+.top { position: sticky; top: 0; z-index: 4; background: #101418; color: #eef0f2; border-bottom: 1px solid #333a43; }
 .top-inner { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 800; }
 .brand-mark { display: grid; place-items: center; width: 33px; height: 33px; border-radius: 9px; background: #222b33; color: #d0e1eb; font-size: .84rem; }
