@@ -105,20 +105,19 @@ img { display: block; max-width: 100%; height: auto; }
 .hero-switch button[aria-pressed="true"] { color: var(--accent-ink); background: var(--accent); }
 .hero-switch button:hover:not([aria-pressed="true"]) { background: var(--raised); }
 
-.stage { position: relative; display: grid; place-items: start center; padding-block: 38px 78px; }
+.stage { position: relative; display: grid; place-items: start center; padding-block: clamp(86px, 8vw, 120px) clamp(104px, 10vw, 144px); }
 .dashboard-wall {
   position: absolute;
-  inset: -26% -10vw -28%;
+  inset: 0;
   z-index: 0;
   pointer-events: none;
   perspective: 1150px;
-  mask-image: linear-gradient(to bottom, transparent, #000 28%, #000 73%, transparent);
-  transform: translate(var(--wall-x, 0px), var(--wall-y, 0px));
+  transform: translate(clamp(-6px, var(--wall-x, 0px), 6px), clamp(-6px, var(--wall-y, 0px), 6px));
   transition: transform .38s ease-out;
 }
 .wall-panel {
   position: absolute;
-  width: clamp(266px, 29vw, 454px);
+  width: clamp(200px, 22vw, 330px);
   padding: 12px;
   border: 1px solid #5a6c7b;
   border-radius: 13px;
@@ -127,20 +126,19 @@ img { display: block; max-width: 100%; height: auto; }
   box-shadow: 0 22px 31px #070d15a0, 0 3px 0 #303e4b;
   text-align: left;
   color: var(--ink);
-  transform: rotateX(28deg) rotateZ(var(--angle, -11deg));
+  transform: rotateX(18deg) rotateZ(var(--angle, -8deg));
 }
-.wall-panel img { width: 100%; aspect-ratio: 1438 / 820; object-fit: cover; border-radius: 7px; filter: saturate(.32) brightness(.88); }
-.wall-overview { left: 0; top: 13%; --angle: -14deg; opacity: .54; }
-.wall-cover { left: 19%; top: 2%; --angle: -10deg; opacity: .40; }
-.wall-football { right: -1%; top: 12%; --angle: 12deg; opacity: .58; }
-.wall-metrics { left: 4%; top: 55%; --angle: -12deg; opacity: .60; }
-.wall-analysis { right: 2%; top: 58%; --angle: 10deg; opacity: .53; }
-.wall-analysis img { object-position: right bottom; }
-.wall-projections { right: 19%; top: 1%; --angle: 10deg; opacity: .40; }
+.wall-panel img { display: block; width: 100%; aspect-ratio: 1438 / 820; object-fit: contain; background: #151b22; border-radius: 7px; filter: saturate(.32) brightness(.88); }
+.wall-overview { left: 3%; top: 14%; --angle: -8deg; opacity: .54; }
+.wall-cover { left: 18%; top: 5%; --angle: -6deg; opacity: .40; }
+.wall-football { right: 3%; top: 14%; --angle: 8deg; opacity: .58; }
+.wall-metrics { left: 3%; bottom: 5%; --angle: -7deg; opacity: .60; }
+.wall-analysis { right: 3%; bottom: 5%; --angle: 7deg; opacity: .53; }
+.wall-projections { right: 18%; top: 5%; --angle: 6deg; opacity: .40; }
 .wall-football, .wall-metrics, .wall-projections { padding: 18px; }
 .wall-kicker { font-size: .75rem; color: var(--accent); margin-bottom: 4px; font-weight: 800; }
 .wall-panel > strong { font-size: .98rem; line-height: 1.25; }
-.wall-bars { display: grid; grid-template-columns: 6.3rem minmax(16px, 1fr) 2.5rem; align-items: center; gap: 6px; margin-top: 12px; font-size: .7rem; }
+.wall-bars { display: grid; grid-template-columns: minmax(0, 6.3rem) minmax(16px, 1fr) auto; align-items: center; gap: 6px; margin-top: 12px; font-size: .7rem; overflow-wrap: anywhere; }
 .wall-bars meter { width: 100%; height: 12px; }
 .wall-bars meter::-webkit-meter-bar { background: #354450; border: 0; }
 .wall-bars meter::-webkit-meter-optimum-value { background: #8cb9d2; }
@@ -210,14 +208,14 @@ footer { border-top: 1px solid var(--line); background: var(--surface); }
 @media (max-width: 760px) {
   .wrap { width: calc(100% - 32px); }
   .project, .about { grid-template-columns: minmax(0, 1fr); }
-  .stage { padding-block: 29px 53px; }
-  .dashboard-wall { inset: -13% -13vw -31%; }
-  .wall-panel { width: clamp(195px, 56vw, 290px); }
+  .stage { padding-block: clamp(90px, 17vw, 130px) clamp(100px, 19vw, 145px); }
+  .dashboard-wall { inset: 0; transform: none; }
+  .wall-panel { width: min(47%, 290px); padding: clamp(8px, 2vw, 14px); transform: none; }
   .wall-cover, .wall-projections { display: none; }
-  .wall-overview { left: -22%; top: 2%; }
-  .wall-football { right: -22%; top: 10%; }
-  .wall-metrics { left: -18%; top: 59%; }
-  .wall-analysis { right: -16%; top: 56%; }
+  .wall-overview { left: 2%; top: 3%; }
+  .wall-football { right: 2%; top: 3%; }
+  .wall-metrics { left: 2%; bottom: 3%; }
+  .wall-analysis { right: 2%; bottom: 3%; }
   .feature { width: min(100%, 630px); }
 }
 @media (max-width: 380px) {
