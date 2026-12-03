@@ -211,17 +211,18 @@ footer { border-top: 1px solid var(--line); background: var(--surface); }
 
 .contact-card {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1.1fr) minmax(300px, .9fr);
   align-items: center;
   gap: clamp(24px, 4vw, 48px);
   padding: clamp(24px, 4vw, 54px);
   border: 1px solid rgba(168, 215, 246, .22);
   border-radius: 22px;
   background:
-    radial-gradient(ellipse at top right, rgba(168, 215, 246, .10), transparent 55%),
-    radial-gradient(circle, rgba(168, 215, 246, .07) 1px, transparent 1px) 0 0 / 20px 20px,
+    radial-gradient(ellipse at 82% 48%, rgba(168, 215, 246, .16), transparent 54%),
+    linear-gradient(90deg, #a8d7f609 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(#a8d7f609 1px, transparent 1px) 0 0 / 28px 28px,
     linear-gradient(135deg, var(--surface), var(--base) 72%);
-  box-shadow: 0 24px 56px #080d1370, inset 0 1px 0 #ffffff08;
+  box-shadow: 0 24px 56px #080d1380, inset 0 1px 0 #d3ecfb28;
 }
 
 .contact-copy {
@@ -272,8 +273,10 @@ footer { border-top: 1px solid var(--line); background: var(--surface); }
 
 .contact-actions {
   display: flex;
-  flex-direction: column;
-  gap: 10px;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
 }
 
 .contact-btn {
@@ -290,6 +293,73 @@ footer { border-top: 1px solid var(--line); background: var(--surface); }
 .contact-btn:hover {
   transform: translateY(-2px);
 }
+
+.contact-panel {
+  width: 100%;
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid rgba(168, 215, 246, .22);
+  border-radius: 16px;
+  background: rgba(17, 23, 30, .82);
+  backdrop-filter: blur(10px);
+  box-shadow: inset 0 1px 0 #eef8ff14, 0 12px 28px #05090e55;
+}
+
+.contact-panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.contact-panel__title { font-weight: 750; }
+.contact-panel__tag {
+  padding: 3px 8px;
+  border: 1px solid #a8d7f62e;
+  border-radius: 6px;
+  color: var(--accent);
+  font: .72rem/1.5 ui-monospace, monospace;
+}
+
+.contact-panel__chart {
+  margin-block: 16px;
+  padding: 10px 0 4px;
+  border-block: 1px solid #a8d7f617;
+}
+.contact-panel__chart svg { display: block; width: 100%; height: auto; }
+.contact-panel__chart stop { stop-color: var(--accent); }
+.cp-grid { stroke: rgba(168, 215, 246, .10); stroke-opacity: 1; stroke-dasharray: 3 5; }
+.cp-bar { opacity: .58; }
+.cp-bar:last-of-type { opacity: 1; stroke: #a8d7f64d; }
+.cp-area { opacity: .7; }
+.cp-line {
+  stroke: #a8d7f6;
+  stroke-width: 2.2;
+  filter: drop-shadow(0 0 6px rgba(168, 215, 246, .55));
+}
+.cp-dot { fill: #eef8ff; stroke: #7cc4f5; stroke-width: 1.4; }
+
+.contact-panel__kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.contact-kpi {
+  padding: 10px clamp(6px, .8vw, 12px);
+  border: 1px solid #a8d7f61f;
+  border-radius: 9px;
+  background: rgba(33, 41, 49, .75);
+  overflow-wrap: anywhere;
+}
+.contact-kpi strong {
+  display: block;
+  color: var(--accent);
+  font-size: clamp(1.15rem, 1.7vw, 1.55rem);
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+.contact-kpi span { color: var(--muted); font-size: .75rem; }
 
 .site-footer {
   border-top: 1px solid var(--line);
@@ -349,18 +419,9 @@ footer { border-top: 1px solid var(--line); background: var(--surface); }
   height: 22px;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 960px) {
   .contact-card {
     grid-template-columns: minmax(0, 1fr);
-    justify-items: center;
-    text-align: center;
-  }
-
-  .contact-actions {
-    width: min(100%, 26rem);
-    flex-direction: row;
-    justify-content: center;
-    flex-wrap: wrap;
   }
 }
 
@@ -382,10 +443,8 @@ footer { border-top: 1px solid var(--line); background: var(--surface); }
     padding: clamp(16px, 5vw, 24px);
   }
 
-  .contact-actions {
-    width: min(100%, 20rem);
-    flex-direction: column;
-  }
+  .contact-panel { padding: 12px; }
+  .contact-panel__kpis { gap: 6px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
