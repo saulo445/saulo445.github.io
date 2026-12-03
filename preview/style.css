@@ -211,44 +211,22 @@ footer { border-top: 1px solid var(--line); background: var(--surface); }
 
 .contact-card {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: clamp(20px, 3vw, 40px);
+  gap: clamp(24px, 4vw, 48px);
   padding: clamp(24px, 4vw, 54px);
   border: 1px solid rgba(168, 215, 246, .22);
   border-radius: 22px;
   background:
-    radial-gradient(ellipse at top left, rgba(168, 215, 246, .12), transparent 58%),
-    linear-gradient(135deg, var(--raised), var(--surface) 62%, var(--base));
+    radial-gradient(ellipse at top right, rgba(168, 215, 246, .10), transparent 55%),
+    radial-gradient(circle, rgba(168, 215, 246, .07) 1px, transparent 1px) 0 0 / 20px 20px,
+    linear-gradient(135deg, var(--surface), var(--base) 72%);
   box-shadow: 0 24px 56px #080d1370, inset 0 1px 0 #ffffff08;
-}
-
-.contact-visual {
-  display: grid;
-  place-items: center;
-}
-
-.contact-plane {
-  display: block;
-  width: 120px;
-  max-width: 100%;
-  height: auto;
-  color: var(--accent);
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  filter: drop-shadow(0 0 8px #a8d7f650);
-}
-
-.contact-trail {
-  stroke-dasharray: 4 5;
-  opacity: .65;
 }
 
 .contact-copy {
   min-width: 0;
-  padding-inline-start: clamp(20px, 3vw, 40px);
-  border-inline-start: 1px solid var(--line);
+  overflow-wrap: anywhere;
 }
 
 .contact-pill {
@@ -304,6 +282,8 @@ footer { border-top: 1px solid var(--line); background: var(--surface); }
   justify-content: space-between;
   gap: 12px;
   min-height: 46px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   transition: background-color .2s ease, border-color .2s ease, transform .2s ease;
 }
 
@@ -369,16 +349,11 @@ footer { border-top: 1px solid var(--line); background: var(--surface); }
   height: 22px;
 }
 
-@media (max-width: 1000px) {
+@media (max-width: 900px) {
   .contact-card {
     grid-template-columns: minmax(0, 1fr);
     justify-items: center;
     text-align: center;
-  }
-
-  .contact-copy {
-    padding-inline-start: 0;
-    border-inline-start: 0;
   }
 
   .contact-actions {
@@ -387,7 +362,9 @@ footer { border-top: 1px solid var(--line); background: var(--surface); }
     justify-content: center;
     flex-wrap: wrap;
   }
+}
 
+@media (max-width: 1000px) {
   .site-footer__inner {
     flex-direction: column;
     text-align: center;
