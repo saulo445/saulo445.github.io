@@ -98,6 +98,7 @@ function clearLive() {
 
 function failLive() {
   clearLive();
+  previewStatus.textContent = "A prévia interativa demorou para abrir.";
   image.hidden = false;
   zoomOpen.hidden = false;
   markPressed(lastStatic);
@@ -126,7 +127,7 @@ function startLive() {
 
 function showPreview(mode) {
   if (mode === "live") {
-    startLive();
+    if (!frame.querySelector("iframe")) startLive();
   } else {
     clearLive();
     lastStatic = mode;
@@ -178,7 +179,9 @@ zoomOpen.addEventListener("click", () => {
 });
 lightboxClose.addEventListener("click", () => lightbox.close());
 lightbox.addEventListener("click", (event) => {
-  if (event.target === lightbox) lightbox.close();
+  const box = lightbox.getBoundingClientRect();
+  const inside = event.clientX >= box.left && event.clientX <= box.right && event.clientY >= box.top && event.clientY <= box.bottom;
+  if (event.target === lightbox && !inside) lightbox.close();
 });
 lightbox.addEventListener("close", () => lightboxOpener.focus());
 
@@ -217,11 +220,17 @@ for (const box of document.querySelectorAll("[data-copy-case]")) {
   box.hidden = false;
   button.addEventListener("click", async () => {
     const url = new URL(`#${box.dataset.copyCase}`, location.href).href;
-    if (await copyText(url)) {
+    status.textContent = "";
+    status.classList.remove("is-error");
+    const copied = await copyText(url);
+    button.focus();
+    await new Promise((resolve) => requestAnimationFrame(resolve));
+    if (copied) {
       manual.hidden = true;
       status.textContent = "Link copiado";
       return;
     }
+    status.classList.add("is-error");
     status.textContent = "Não foi possível copiar automaticamente. Copie o link abaixo.";
     input.value = url;
     manual.hidden = false;
