@@ -27,8 +27,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=13">
-  <script src="script.js?v=4" defer></script>
+  <link rel="stylesheet" href="style.css?v=16">
+  <script src="script.js?v=7" defer></script>
 </head>
 <body>
   <a class="skip" href="#inicio">Ir para o conteúdo</a>
@@ -47,6 +47,12 @@
 
   <main id="inicio">
     <section class="intro" aria-labelledby="titulo">
+      <figure class="intro-land" aria-hidden="true">
+        <picture>
+          <source media="(max-width: 760px)" srcset="../assets/hero-relevo-tall.jpg" width="768" height="1376">
+          <img src="../assets/hero-relevo-wide.jpg" alt="" width="1376" height="768" fetchpriority="high" decoding="async">
+        </picture>
+      </figure>
       <div class="wrap intro-layout">
         <div class="intro-copy">
           <p class="intro-label">Portfólio de Saulo Patrick</p>
@@ -54,9 +60,6 @@
           <p class="intro-summary">Desenvolvo painéis em Power BI e automatizo a coleta de dados com Python. Também crio sites personalizados para empresas.</p>
           <a class="intro-link" href="#projetos">Ver projetos</a>
         </div>
-        <figure class="intro-art" aria-hidden="true">
-          <img src="../assets/dashboard-vidro.webp" alt="" width="1280" height="960" fetchpriority="high">
-        </figure>
       </div>
     </section>
 
