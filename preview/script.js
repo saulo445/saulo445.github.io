@@ -272,3 +272,22 @@ radarToggle.addEventListener("click", () => {
 });
 reduceMotion.addEventListener("change", syncRadar);
 syncRadar();
+
+/* Luz na aresta do vidro: dispara uma vez, com a arte decodificada e visível */
+const introArt = document.querySelector(".intro-art");
+const introImg = introArt && introArt.querySelector("img");
+if (introArt && introImg && !reduceMotion.matches) {
+  const decoded = introImg.complete
+    ? (introImg.decode ? introImg.decode().catch(() => {}) : Promise.resolve())
+    : new Promise((resolve) => introImg.addEventListener("load", resolve, { once: true }));
+  const visible = new Promise((resolve) => {
+    if (!("IntersectionObserver" in window)) return resolve();
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) { io.disconnect(); resolve(); }
+    }, { threshold: 0.3 });
+    io.observe(introArt);
+  });
+  Promise.all([decoded, visible]).then(() => {
+    setTimeout(() => { if (!reduceMotion.matches) introArt.classList.add("is-glinting"); }, 180);
+  });
+}

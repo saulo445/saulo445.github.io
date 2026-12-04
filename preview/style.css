@@ -87,7 +87,39 @@ img { display: block; max-width: 100%; height: auto; }
     linear-gradient(to bottom, transparent, #000 13%, #000 85%, transparent);
   mask-composite: intersect;
 }
-.intro-art img { width: 100%; height: auto; }
+.intro-art { position: relative; aspect-ratio: 4 / 3; }
+.intro-art img { display: block; width: 100%; height: auto; }
+/* Aresta superior da lâmina frontal em dashboard-vidro.webp (1280x960): de (350,345) a (820,244) */
+.glass-edge-glint {
+  --glint-travel: 48px;
+  position: absolute;
+  left: 27.34%;
+  top: 35.94%;
+  width: 37.55%;
+  height: 2px;
+  margin-top: -1px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, #a8d7f6 50%, #eef8ff 65%, transparent);
+  box-shadow: 0 0 8px 1px rgba(168, 215, 246, .45);
+  transform-origin: 0 50%;
+  transform: rotate(-12.13deg);
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+.intro-art.is-glinting .glass-edge-glint { animation: glass-glint 560ms cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes glass-glint {
+  from { opacity: 0; transform: rotate(-12.13deg) translateX(0); }
+  35% { opacity: 1; }
+  to { opacity: 0; transform: rotate(-12.13deg) translateX(var(--glint-travel)); }
+}
+@media (max-width: 760px) {
+  .glass-edge-glint { --glint-travel: 24px; }
+  .intro-art.is-glinting .glass-edge-glint { animation-duration: 320ms; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glass-edge-glint { display: none; }
+}
 
 @media (max-width: 760px) {
   .intro-layout { grid-template-columns: minmax(0, 1fr); padding-block: 42px 0; min-height: auto; }
