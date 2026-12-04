@@ -91,7 +91,11 @@ img { display: block; max-width: 100%; height: auto; }
 .intro-art img { width: 100%; height: auto; }
 
 @media (max-width: 760px) {
-  .intro-layout { grid-template-columns: 1fr; padding-block: 42px 0; min-height: auto; }
+  .intro-layout { grid-template-columns: minmax(0, 1fr); padding-block: 42px 0; min-height: auto; }
+  .intro-copy { min-width: 0; max-width: 100%; }
+  .intro-label, .intro-summary { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+  .intro h1 { max-width: 100%; overflow-wrap: anywhere; }
+  .intro h1 span { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
   .intro h1 span:first-child { font-size: clamp(3.25rem, 10.3vw, 6rem); }
   .intro h1 span:last-child { font-size: clamp(4.8rem, 16vw, 9.2rem); }
   .intro-art { grid-column: 1; justify-self: center; width: min(108%, 610px); margin: -6px 0 0; }
