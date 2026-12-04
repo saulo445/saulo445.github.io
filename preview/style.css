@@ -38,7 +38,7 @@ img { display: block; max-width: 100%; height: auto; }
 .top nav a:hover { color: #a8d7f6; text-decoration: underline; }
 
 .intro {
-  --header-h: 68px;
+  --header-h: 69px;
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -61,7 +61,7 @@ img { display: block; max-width: 100%; height: auto; }
 }
 @keyframes intro-drift {
   from { transform: scale(1.06) translate3d(0, 0, 0); }
-  to { transform: scale(1) translate3d(-1.2%, .6%, 0); }
+  to { transform: scale(1.04) translate3d(-.8%, .6%, 0); }
 }
 /* Leitura: céu escurecido à esquerda e base afundando em #111519, para emendar na próxima seção */
 .intro::before {
@@ -70,10 +70,10 @@ img { display: block; max-width: 100%; height: auto; }
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(90deg, rgba(17, 21, 25, .82) 0%, rgba(17, 21, 25, .55) 30%, rgba(17, 21, 25, 0) 58%),
+    linear-gradient(90deg, rgba(17, 21, 25, .82) 0%, rgba(17, 21, 25, .55) 30%, rgba(17, 21, 25, 0) 64%),
     linear-gradient(180deg, rgba(17, 21, 25, .35) 0%, rgba(17, 21, 25, 0) 22%, rgba(17, 21, 25, 0) 78%, #111519 100%);
 }
-.intro-layout.wrap { padding-top: 72px; }
+.intro-layout.wrap { padding-block: 72px 48px; }
 .intro-copy { max-width: 560px; min-width: 0; }
 .intro-label { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; color: #b8c3cb; font-size: .9375rem; font-weight: 700; line-height: 1.4; }
 .intro-label::before { content: ""; flex: none; width: 28px; height: 1px; background: var(--accent); }
@@ -107,15 +107,31 @@ img { display: block; max-width: 100%; height: auto; }
 }
 .intro-link::after { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translate(-2px, -2px); }
 .intro-link:hover { background: #212931; border-color: #a8d7f6; }
-.intro-link:focus-visible { outline: 2px solid #a8d7f6; outline-offset: 4px; }
 .intro-link:active { background: #a8d7f6; border-color: #a8d7f6; color: #111519; }
 
+@media (min-width: 761px) and (max-width: 1100px) {
+  .intro::before {
+    background:
+      linear-gradient(90deg, rgba(17, 21, 25, .82) 0%, rgba(17, 21, 25, .7) 42%, rgba(17, 21, 25, .45) 62%, rgba(17, 21, 25, 0) 84%),
+      linear-gradient(180deg, rgba(17, 21, 25, .35) 0%, rgba(17, 21, 25, 0) 22%, rgba(17, 21, 25, 0) 78%, #111519 100%);
+  }
+}
+@media (min-width: 761px) and (max-width: 1100px) and (orientation: portrait) {
+  .intro::before {
+    background:
+      linear-gradient(90deg, rgba(17, 21, 25, .82) 0%, rgba(17, 21, 25, .7) 42%, rgba(17, 21, 25, .45) 62%, rgba(17, 21, 25, 0) 84%),
+      linear-gradient(180deg, rgba(17, 21, 25, .6) 0%, rgba(17, 21, 25, .55) 50%, rgba(17, 21, 25, .2) 68%, rgba(17, 21, 25, 0) 80%, #111519 100%);
+  }
+}
 @media (max-width: 760px) {
+  /* A arte e o gradiente sobem sob o header sticky, como no mockup, para o horizonte ficar atrás do título */
+  .intro-land { inset: calc(-1 * var(--header-h)) 0 0; }
   .intro-land img { object-position: 50% 100%; }
   .intro::before {
-    background: linear-gradient(180deg, rgba(17, 21, 25, .5) 0%, rgba(17, 21, 25, .25) 40%, rgba(17, 21, 25, .1) 62%, #111519 100%);
+    inset: calc(-1 * var(--header-h)) 0 0;
+    background: linear-gradient(180deg, rgba(17, 21, 25, .72) 0%, rgba(17, 21, 25, .68) 52%, rgba(17, 21, 25, .55) 66%, rgba(17, 21, 25, .24) 80%, #111519 100%);
   }
-  .intro-layout.wrap { padding-top: 40px; }
+  .intro-layout.wrap { padding-block: 40px 32px; }
   .intro-label { margin-bottom: 12px; font-size: .875rem; }
   .intro h1 span:first-child { font-size: clamp(3.25rem, 15vw, 5.25rem); }
   .intro h1 span:last-child { font-size: clamp(4.75rem, 23vw, 8rem); }
